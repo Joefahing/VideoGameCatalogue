@@ -1,0 +1,136 @@
+@Server_HostAddress = http://localhost:5115
+@VideoGame = http://localhost:5115/api/videogames
+
+### [Happy] GET all video games
+GET {{VideoGame}}
+Accept: application/json
+
+###
+
+### [Happy] GET edit form for a valid ID
+GET {{VideoGame}}/2/edit
+Accept: application/json
+
+###
+
+### [404] GET edit form for a non-existent ID
+GET {{VideoGame}}/999999/edit
+Accept: application/json
+
+###
+
+### [Happy] DELETE a valid video game
+DELETE {{VideoGame}}/1
+
+###
+
+### [404] DELETE a non-existent video game
+DELETE {{VideoGame}}/999999
+
+###
+
+### [Happy] PUT - valid update
+PUT {{VideoGame}}/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Updated Game",
+  "description": "A great game",
+  "picture": null,
+  "price": 59.99,
+  "genres": [
+    { "id": 1, "name": "Action" }
+  ],
+  "platform": { "id": 1, "name": "PC" }
+}
+
+###
+
+### [400] PUT - empty name triggers ArgumentException
+PUT {{VideoGame}}/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "   ",
+  "description": "A great game",
+  "picture": null,
+  "price": 59.99,
+  "genres": [
+    { "id": 1, "name": "Action" }
+  ],
+  "platform": { "id": 1, "name": "PC" }
+}
+
+###
+
+### [400] PUT - empty genres triggers ArgumentException
+PUT {{VideoGame}}/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Valid Name",
+  "description": "A great game",
+  "picture": null,
+  "price": 59.99,
+  "genres": [],
+  "platform": { "id": 1, "name": "PC" }
+}
+
+###
+
+### [400] PUT - missing platform triggers ArgumentException
+PUT {{VideoGame}}/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Valid Name",
+  "description": "A great game",
+  "picture": null,
+  "price": 59.99,
+  "genres": [
+    { "id": 1, "name": "Action" }
+  ],
+  "platform": null
+}
+
+###
+
+### [400] PUT - negative price triggers ArgumentOutOfRangeException
+PUT {{VideoGame}}/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Valid Name",
+  "description": "A great game",
+  "picture": null,
+  "price": -10,
+  "genres": [
+    { "id": 1, "name": "Action" }
+  ],
+  "platform": { "id": 1, "name": "PC" }
+}
+
+###
+
+### [404] PUT - valid body but non-existent ID
+PUT {{VideoGame}}/999999
+Content-Type: application/json
+
+{
+  "id": 999999,
+  "name": "Valid Name",
+  "description": "A great game",
+  "picture": null,
+  "price": 59.99,
+  "genres": [
+    { "id": 1, "name": "Action" }
+  ],
+  "platform": { "id": 1, "name": "PC" }
+}
+
+###

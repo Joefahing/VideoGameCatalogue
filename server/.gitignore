@@ -1,0 +1,9 @@
+# Dev secrets
+appsettings.Development.json
+
+# .NET
+bin/
+obj/
+
+# OS
+.DS_Store

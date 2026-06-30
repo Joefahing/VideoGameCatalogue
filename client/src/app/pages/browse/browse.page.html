@@ -1,0 +1,28 @@
+<div class="browser-page">
+	@if (videoGamesResource.status() === 'loading') {
+		<div class="centered-state">
+			<mat-spinner/>
+		</div>
+	}
+	@else if (videoGamesResource.status() === 'resolved' && videoGamesResource.hasValue()) {
+		@if (videoGamesResource.value().length == 0) {
+			<span class="centered-state">Catalogue is empty</span>	
+		}
+		@else {
+			<div class="browser-page-container">
+				@for (videoGame of videoGamesResource.value(); track videoGame.id) {
+					<app-video-game-card
+						[videoGame]="videoGame"
+						(click)="onCardClicked(videoGame)"/>
+				}
+			</div>
+		}
+	} 
+	@else if (videoGamesResource.status() === 'error')
+	{
+		<div class="centered-state">
+			<mat-icon>error_outline</mat-icon>
+			<div>{{ loadError() }}</div>
+		</div>
+	}
+</div>

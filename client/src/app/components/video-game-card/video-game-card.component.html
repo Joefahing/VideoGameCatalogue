@@ -1,0 +1,22 @@
+<mat-card>
+	<div class="card_cover">
+		@if (videoGame().picture === null) {
+			<div>No Image</div>
+		}
+		@else {
+			<img [src]="videoGame().picture" />
+		}
+	</div>
+	<mat-card-content class="card_body">
+		<div class="card_title_row">
+			<h3 class="card_title">{{videoGame().name}}</h3>
+			<span class="card_platform">{{videoGame().platform.name}}</span>
+		</div>
+		<p class="card_price">${{videoGame().price.toFixed(2)}}</p>
+		<div class="card_tip_row">
+			@for (genre of videoGame().genres; track genre.id) {
+				<div class="card_tip">{{genre.name}}</div>
+			}
+		</div>
+	</mat-card-content>
+</mat-card>

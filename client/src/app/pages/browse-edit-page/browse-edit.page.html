@@ -1,0 +1,78 @@
+<div class="page-wrapper">
+  @if (videoGameResource.status() === 'loading') {
+    <div class="centered-state">
+      <mat-spinner />
+    </div>
+  }
+  @else if (videoGameResource.status() === 'resolved' && videoGame()) {
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>Edit Game</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="edit-form">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" />
+            @if (form.controls.name.invalid) {
+              <mat-error>Name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="4"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Price</mat-label>
+            <input matInput type="number" formControlName="price" placeholder="0.00"/>
+            @if (form.controls.price.invalid) {
+              <mat-error>Price must be between {{minPrice}} and {{maxPrice}}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Genres</mat-label>
+            <mat-select formControlName="genres" multiple>
+              @for (genre of genres(); track genre.id) {
+                <mat-option [value]="genre.id">{{ genre.name }}</mat-option>
+              }
+            </mat-select>
+            @if (form.controls.genres.invalid) {
+              <mat-error>Select at least one genre</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Platform</mat-label>
+            <mat-select formControlName="platform">
+              @for (platform of platforms(); track platform.id) {
+                <mat-option [value]="platform.id">{{ platform.name }}</mat-option>
+              }
+            </mat-select>
+            @if (form.controls.platform.invalid) {
+              <mat-error>Platform is required</mat-error>
+            }
+          </mat-form-field>
+
+		  @if (actionError()) {
+            <mat-error class="action-error">{{ actionError() }}</mat-error>
+          }
+		  <div class="action_button_row">
+			  <button mat-flat-button type="button" [disabled]="isPending()" (click)="onDelete()">Delete</button>
+			  <button mat-flat-button type="submit" [disabled]="form.invalid || form.pristine || isPending()">Save</button>
+		  </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+  @else if (videoGameResource.status() === 'error') {
+    <div class="centered-state">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ loadError() }}</p>
+    </div>
+  }
+</div>

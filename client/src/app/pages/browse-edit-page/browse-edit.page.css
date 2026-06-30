@@ -1,0 +1,46 @@
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.centered-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.centered-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 520px;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.edit-form mat-form-field {
+  width: 100%;
+}
+
+.action-error {
+  font-size: 14px;
+}
+
+.action_button_row {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
